@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommended Internships - PM Internship Scheme</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .match-score {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #10b981;
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .filter-card {
+            transition: all 0.3s ease;
+        }
+        .filter-card:hover {
+            background-color: #e0e7ff;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <img class="h-8 w-auto" src="https://upload.wikimedia.org/wikipedia/en/thumb/4/41/Flag_of_India.svg/1200px-Flag_of_India.svg.png" alt="Indian Flag">
+                        <span class="ml-2 text-xl font-bold text-indigo-600">PM Internship</span>
+                    </div>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:items-center space-x-8">
+                    <a href="index.html" class="text-gray-500 hover:text-indigo-600 font-medium">Home</a>
+                    <a href="#" class="text-gray-500 hover:text-indigo-600 font-medium">About</a>
+                    <a href="#" class="text-indigo-600 font-medium">Internships</a>
+                    <a href="#" class="text-gray-500 hover:text-indigo-600 font-medium">Contact</a>
+                    <button class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700">
+                        Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Results Header -->
+    <div class="gradient-bg py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+                    Your AI Recommendations
+                </h1>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-indigo-100">
+                    Based on your profile and preferences, here are your top matches
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-col md:flex-row gap-8">
+            <!-- Filters Sidebar -->
+            <div class="w-full md:w-1/4">
+                <div class="bg-white rounded-lg shadow-md p-6 sticky top-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Filters</h3>
+                    
+                    <!-- Location Filter -->
+                    <div class="mb-6">
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Location</h4>
+                        <div class="space-y-2">
+                            <div class="filter-card p-2 rounded-md cursor-pointer" onclick="toggleFilter('location', 'any')">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700">Any Location</span>
+                                </label>
+                            </div>
+                            <div class="filter-card p-2 rounded-md cursor-pointer" onclick="toggleFilter('location', 'bangalore')">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700">Bangalore</span>
+                                </label>
+                            </div>
+                            <div class="filter-card p-2 rounded-md cursor-pointer" onclick="toggleFilter('location', 'hyderabad')">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700">Hyderabad</span>
+                                </label>
+                            </div>
+                            <div class="filter-card p-2 rounded-md cursor-pointer" onclick="toggleFilter('location', 'mumbai')">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700">Mumbai</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Duration Filter -->
+                    <div class="mb-6">
+                        <h4 class="text-sm font-medium text-gray-700 mb-2">Duration</h4>
+                        <div class="space-y-2">
+                            <div class="filter-card p-2 rounded-md cursor-pointer" onclick="toggleFilter('duration', '1-3')">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700">1-3 months</span>
+                                </label>
+                            </div>
+                            <div class="filter-card p-2 rounded-md cursor-pointer" onclick="toggleFilter('duration', '3-6')">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700">3-6 months</span>
+                                </label>
+                            </div>
+                            <div class="filter-card p-2 rounded-md cursor-pointer" onclick="toggleFilter('duration', '6+')">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700">6+ months</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="applyFilters()" class="w-full mt-4 px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700">
+                        Apply Filters
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Results List -->
+            <div class="w-full md:w-3/4">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-xl font-semibold text-gray-900" id="resultsCount">Loading Recommendations...</h2>
+                    <div class="flex items-center">
+                        <span class="text-sm text-gray-600 mr-2">Sort by:</span>
+                        <select id="sortSelect" class="border border-gray-300 rounded-md shadow-sm py-1 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 text-sm">
+                            <option value="relevance">Relevance</option>
+                            <option value="score">Best Match Score</option>
+                            <option value="stipend">Highest Stipend</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Internship Cards -->
+                <div id="recommendationsContainer" class="space-y-6">
+                    <!-- Recommendations will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let allRecommendations = [];
+        let filteredRecommendations = [];
+        let activeFilters = {
+            location: [],
+            duration: []
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadRecommendations();
+            feather.replace();
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+        });
+
+        // Load recommendations from localStorage or API
+        async function loadRecommendations() {
+            const savedRecs = localStorage.getItem('recommendations');
+            
+            if (savedRecs) {
+                allRecommendations = JSON.parse(savedRecs);
+                filteredRecommendations = [...allRecommendations];
+                displayRecommendations();
+            } else {
+                // Fallback: get recommendations from API
+                try {
+                    const response = await fetch(`${API_BASE}/recommend`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({})
+                    });
+                    
+                    const result = await response.json();
+                    if (result.success) {
+                        allRecommendations = result.recommendations;
+                        filteredRecommendations = [...allRecommendations];
+                        displayRecommendations();
+                    }
+                } catch (error) {
+                    document.getElementById('recommendationsContainer').innerHTML = `
+                        <div class="text-center py-8">
+                            <p class="text-gray-500">No recommendations found. Please complete your profile first.</p>
+                            <button onclick="window.location.href='profile.html'" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-md">Complete Profile</button>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // Display recommendations
+        function displayRecommendations() {
+            const container = document.getElementById('recommendationsContainer');
+            const countElement = document.getElementById('resultsCount');
+            
+            if (filteredRecommendations.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8">
+                        <p class="text-gray-500">No internships match your current filters.</p>
+                        <button onclick="clearFilters()" class="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-md">Clear Filters</button>
+                    </div>
+                `;
+                countElement.textContent = '0 Recommended Internships';
+                return;
+            }
+
+            countElement.textContent = `${filteredRecommendations.length} Recommended Internship${filteredRecommendations.length !== 1 ? 's' : ''}`;
+            
+            container.innerHTML = '';
+            
+            filteredRecommendations.forEach((internship, index) => {
+                const isTopMatch = index === 0 && internship.match_score > 90;
+                
+                const internshipCard = `
+                    <div class="relative bg-white rounded-lg shadow-md overflow-hidden card-hover transition duration-300 ease-in-out" data-aos="fade-up" data-aos-delay="${index * 100}">
+                        ${internship.match_score ? `<div class="match-score">${internship.match_score}%</div>` : ''}
+                        <div class="p-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <div class="flex-shrink-0 mb-4 sm:mb-0">
+                                    <div class="h-16 w-16 rounded-full bg-indigo-100 flex items-center justify-center">
+                                        <span class="text-indigo-600 font-bold text-xl">${internship.company.charAt(0)}</span>
+                                    </div>
+                                </div>
+                                <div class="ml-0 sm:ml-6 flex-1">
+                                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                                        <div>
+                                            <h3 class="text-xl font-semibold text-gray-900">${internship.company}</h3>
+                                            <p class="text-lg text-gray-600">${internship.title}</p>
+                                        </div>
+                                        ${isTopMatch ? `
+                                        <div class="mt-2 sm:mt-0">
+                                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium bg-green-100 text-green-800">
+                                                Best Match
+                                            </span>
+                                        </div>
+                                        ` : ''}
+                                    </div>
+                                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                        <div>
+                                            <p class="text-sm text-gray-500">
+                                                <i data-feather="map-pin" class="inline mr-1"></i> ${internship.location}
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-500">
+                                                <i data-feather="clock" class="inline mr-1"></i> ${internship.duration}
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm text-gray-500">
+                                                <i data-feather="dollar-sign" class="inline mr-1"></i> ${internship.stipend}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4">
+                                        ${internship.required_skills.map(skill => `
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 mr-1 mb-1">
+                                                ${skill}
+                                            </span>
+                                        `).join('')}
+                                    </div>
+                                    <div class="mt-4 text-sm text-gray-600">
+                                        <p>${internship.description}</p>
+                                    </div>
+                                    <div class="mt-6 flex flex-col sm:flex-row sm:space-x-3 space-y-3 sm:space-y-0">
+                                        <button class="flex-1 px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700">
+                                            Apply Now
+                                        </button>
+                                        <button class="flex-1 px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+                                            Save for Later
+                                        </button>
+                                        <button class="flex-1 px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
+                                            View Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += internshipCard;
+            });
+            
+            feather.replace();
+        }
+
+        // Filter functionality
+        function toggleFilter(type, value) {
+            const checkbox = event.currentTarget.querySelector('input[type="checkbox"]');
+            checkbox.checked = !checkbox.checked;
+            
+            if (checkbox.checked) {
+                if (!activeFilters[type].includes(value)) {
+                    activeFilters[type].push(value);
+                }
+                event.currentTarget.classList.add('bg-indigo-50', 'border-indigo-200');
+            } else {
+                activeFilters[type] = activeFilters[type].filter(item => item !== value);
+                event.currentTarget.classList.remove('bg-indigo-50', 'border-indigo-200');
+            }
+        }
+
+        function applyFilters() {
+            filteredRecommendations = allRecommendations.filter(internship => {
+                // Location filter
+                if (activeFilters.location.length > 0 && !activeFilters.location.includes('any')) {
+                    const locationMatch = activeFilters.location.some(filter => 
+                        internship.location.toLowerCase().includes(filter.toLowerCase())
+                    );
+                    if (!locationMatch) return false;
+                }
+                
+                // Duration filter
+                if (activeFilters.duration.length > 0) {
+                    const durationMatch = activeFilters.duration.some(filter => {
+                        if (filter === '1-3') return internship.duration.includes('3') && !internship.duration.includes('6');
+                        if (filter === '3-6') return internship.duration.includes('6') || internship.duration.includes('4') || internship.duration.includes('5');
+                        if (filter === '6+') return internship.duration.includes('6+') || parseInt(internship.duration) >= 6;
+                        return true;
+                    });
+                    if (!durationMatch) return false;
+                }
+                
+                return true;
+            });
+            
+            // Apply sorting
+            const sortBy = document.getElementById('sortSelect').value;
+            if (sortBy === 'score') {
+                filteredRecommendations.sort((a, b) => (b.match_score || 0) - (a.match_score || 0));
+            } else if (sortBy === 'stipend') {
+                filteredRecommendations.sort((a, b) => {
+                    const getStipend = (stipend) => parseInt(stipend.replace(/[^\d]/g, '')) || 0;
+                    return getStipend(b.stipend) - getStipend(a.stipend);
+                });
+            }
+            
+            displayRecommendations();
+        }
+
+        function clearFilters() {
+            activeFilters = { location: [], duration: [] };
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+            document.querySelectorAll('.filter-card').forEach(card => {
+                card.classList.remove('bg-indigo-50', 'border-indigo-200');
+            });
+            filteredRecommendations = [...allRecommendations];
+            displayRecommendations();
+        }
+
+        // Sort functionality
+        document.getElementById('sortSelect').addEventListener('change', applyFilters);
+    </script>
+</body>
+</html>
